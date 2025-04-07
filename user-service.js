@@ -2,6 +2,10 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
 let mongoDBConnectionString = process.env.MONGO_URL;
+console.log("MONGO_URL:", process.env.MONGO_URL); // ✅ debug
+
+
+
 
 let Schema = mongoose.Schema;
 

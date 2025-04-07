@@ -1,3 +1,4 @@
+//1
 // const express = require('express');
 // const app = express();
 // const cors = require("cors");
@@ -95,23 +96,33 @@
 
 
 
+
+
+
 /////////////////////////////////////
+//2
 const dotenv = require("dotenv");
 dotenv.config();
+
+
 
 const express = require("express");
 const cors = require("cors");
 
 const jwt = require("jsonwebtoken");
 const passport = require("passport");
+const userService = require("./user-service.js");
 const passportJWT = require("passport-jwt");
 
-const userService = require("./user-service.js");
+
+const mongoose = require('mongoose'); // <-- Add this line to import mongoose
+
 
 
 
 const app = express();
 const HTTP_PORT = process.env.PORT || 8080;
+
 
 app.use(cors());
 app.use(express.json());
@@ -125,17 +136,35 @@ const jwtOptions = {
   secretOrKey: process.env.JWT_SECRET,
 };
 
+// passport.use(
+//   new JwtStrategy(jwtOptions, (jwt_payload, done) => {
+//     userService
+//       .getUserById(jwt_payload._id)
+//       .then((user) => {
+//         if (user) return done(null, user);
+//         else return done(null, false);
+//       })
+//       .catch((err) => done(err, false));
+//   })
+// );
+
+//
 passport.use(
-  new JwtStrategy(jwtOptions, (jwt_payload, done) => {
-    userService
-      .getUserById(jwt_payload._id)
-      .then((user) => {
-        if (user) return done(null, user);
-        else return done(null, false);
-      })
-      .catch((err) => done(err, false));
-  })
-);
+    new JwtStrategy(jwtOptions, async (jwt_payload, done) => {
+    //   try {
+    //     console.log("Decoded JWT Payload:", jwt_payload);
+    //     //const user = await userService.getFavourites(jwt_payload._id);
+    //     return done(null,jwt_payload);
+    //   } catch (err) {
+    //     return done(err, false);
+    //   }
+    return done(null, jwt_payload);
+    })
+  );
+  
+  
+
+
 
 app.post("/api/user/register", (req, res) => {
   userService
