@@ -166,7 +166,7 @@ passport.use(
 
 
 
-app.post("/api/user/register", (req, res) => {
+app.post("/api/register", (req, res) => {
   userService
     .registerUser(req.body)
     .then(() => res.json({ message: "user registered" }))
