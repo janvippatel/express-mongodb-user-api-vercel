@@ -96,17 +96,19 @@
 
 
 /////////////////////////////////////
+const dotenv = require("dotenv");
+dotenv.config();
 
 const express = require("express");
 const cors = require("cors");
-const dotenv = require("dotenv");
+
 const jwt = require("jsonwebtoken");
 const passport = require("passport");
 const passportJWT = require("passport-jwt");
 
 const userService = require("./user-service.js");
 
-dotenv.config();
+
 
 const app = express();
 const HTTP_PORT = process.env.PORT || 8080;
