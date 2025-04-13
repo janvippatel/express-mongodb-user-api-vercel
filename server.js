@@ -1,4 +1,4 @@
-//1
+// //1
 // const express = require('express');
 // const app = express();
 // const cors = require("cors");
@@ -101,36 +101,194 @@
 
 /////////////////////////////////////
 //2
+// const dotenv = require("dotenv");
+// dotenv.config();
+
+
+
+// const express = require("express");
+// const cors = require("cors");
+
+// const jwt = require("jsonwebtoken");
+// const passport = require("passport");
+// const userService = require("./user-service.js");
+// const passportJWT = require("passport-jwt");
+
+
+// const mongoose = require('mongoose'); // <-- Add this line to import mongoose
+
+
+
+
+// const app = express();
+// const HTTP_PORT = process.env.PORT || 8080;
+
+
+// app.use(cors());
+// app.use(express.json());
+// app.use(passport.initialize());
+// app.get("/",(req,res)=>{
+//     res.send("worksss");
+// })
+
+// const ExtractJwt = passportJWT.ExtractJwt;
+// const JwtStrategy = passportJWT.Strategy;
+
+// const jwtOptions = {
+//   jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+//   secretOrKey: process.env.JWT_SECRET,
+// };
+
+// // passport.use(
+// //   new JwtStrategy(jwtOptions, (jwt_payload, done) => {
+// //     userService
+// //       .getUserById(jwt_payload._id)
+// //       .then((user) => {
+// //         if (user) return done(null, user);
+// //         else return done(null, false);
+// //       })
+// //       .catch((err) => done(err, false));
+// //   })
+// // );
+
+// //
+// passport.use(
+//     new JwtStrategy(jwtOptions, async (jwt_payload, done) => {
+//     //   try {
+//     //     console.log("Decoded JWT Payload:", jwt_payload);
+//     //     //const user = await userService.getFavourites(jwt_payload._id);
+//     //     return done(null,jwt_payload);
+//     //   } catch (err) {
+//     //     return done(err, false);
+//     //   }
+//     return done(null, jwt_payload);
+//     })
+//   );
+  
+  
+
+
+
+// app.post("/api/user/register", (req, res) => {
+//   userService
+//     .registerUser(req.body)
+//     .then(() => res.json({ message: "user registered" }))
+//     .catch((err) => res.status(422).json({ message: err }));
+// });
+
+// app.post("/api/user/login", (req, res) => {
+//   userService
+//     .checkUser(req.body)
+//     .then((user) => {
+//       const payload = {
+//         _id: user._id,
+//         userName: user.userName,
+//       };
+
+//       const token = jwt.sign(payload, process.env.JWT_SECRET);
+//       res.json({ message: "login successful", token: token });
+//     })
+//     .catch((err) => res.status(422).json({ message: err }));
+// });
+
+// // 🔐 Secure Routes
+// app.get(
+//   "/api/user/favourites",
+//   passport.authenticate("jwt", { session: false }),
+//   (req, res) => {
+//     userService
+//       .getFavourites(req.user._id)
+//       .then((data) => res.json(data))
+//       .catch((err) => res.status(500).json({ message: err }));
+//   }
+// );
+
+// app.put(
+//   "/api/user/favourites/:id",
+//   passport.authenticate("jwt", { session: false }),
+//   (req, res) => {
+//     userService
+//       .addFavourite(req.user._id, req.params.id)
+//       .then(() => res.json({ message: "favourite added" }))
+//       .catch((err) => res.status(500).json({ message: err }));
+//   }
+// );
+
+// app.delete(
+//   "/api/user/favourites/:id",
+//   passport.authenticate("jwt", { session: false }),
+//   (req, res) => {
+//     userService
+//       .removeFavourite(req.user._id, req.params.id)
+//       .then(() => res.json({ message: "favourite removed" }))
+//       .catch((err) => res.status(500).json({ message: err }));
+//   }
+// );
+
+// app.get(
+//   "/api/user/history",
+//   passport.authenticate("jwt", { session: false }),
+//   (req, res) => {
+//     userService
+//       .getHistory(req.user._id)
+//       .then((data) => res.json(data))
+//       .catch((err) => res.status(500).json({ message: err }));
+//   }
+// );
+
+// app.put(
+//   "/api/user/history/:id",
+//   passport.authenticate("jwt", { session: false }),
+//   (req, res) => {
+//     userService
+//       .addHistory(req.user._id, req.params.id)
+//       .then(() => res.json({ message: "history added" }))
+//       .catch((err) => res.status(500).json({ message: err }));
+//   }
+// );
+
+// app.delete(
+//   "/api/user/history/:id",
+//   passport.authenticate("jwt", { session: false }),
+//   (req, res) => {
+//     userService
+//       .removeHistory(req.user._id, req.params.id)
+//       .then(() => res.json({ message: "history removed" }))
+//       .catch((err) => res.status(500).json({ message: err }));
+//   }
+// );
+
+// userService
+//   .connect()
+//   .then(() => {
+//     app.listen(HTTP_PORT, () =>
+//       console.log(`API listening on: http://localhost:${HTTP_PORT}`)
+//     );
+//   })
+//   .catch((err) => console.log(err));
+
+
+
+
 const dotenv = require("dotenv");
 dotenv.config();
 
-
-
 const express = require("express");
 const cors = require("cors");
-
 const jwt = require("jsonwebtoken");
 const passport = require("passport");
-const userService = require("./user-service.js");
 const passportJWT = require("passport-jwt");
-
-
-const mongoose = require('mongoose'); // <-- Add this line to import mongoose
-
-
-
+const mongoose = require("mongoose");
+const userService = require("./user-service");
 
 const app = express();
 const HTTP_PORT = process.env.PORT || 8080;
 
-
 app.use(cors());
 app.use(express.json());
 app.use(passport.initialize());
-app.get("/",(req,res)=>{
-    res.send("worksss");
-})
 
+// JWT config
 const ExtractJwt = passportJWT.ExtractJwt;
 const JwtStrategy = passportJWT.Strategy;
 
@@ -139,36 +297,19 @@ const jwtOptions = {
   secretOrKey: process.env.JWT_SECRET,
 };
 
-// passport.use(
-//   new JwtStrategy(jwtOptions, (jwt_payload, done) => {
-//     userService
-//       .getUserById(jwt_payload._id)
-//       .then((user) => {
-//         if (user) return done(null, user);
-//         else return done(null, false);
-//       })
-//       .catch((err) => done(err, false));
-//   })
-// );
-
-//
+// Passport strategy for protected routes
 passport.use(
-    new JwtStrategy(jwtOptions, async (jwt_payload, done) => {
-    //   try {
-    //     console.log("Decoded JWT Payload:", jwt_payload);
-    //     //const user = await userService.getFavourites(jwt_payload._id);
-    //     return done(null,jwt_payload);
-    //   } catch (err) {
-    //     return done(err, false);
-    //   }
+  new JwtStrategy(jwtOptions, (jwt_payload, done) => {
     return done(null, jwt_payload);
-    })
-  );
-  
-  
+  })
+);
 
+// 📍 Sanity check endpoint
+app.get("/", (req, res) => {
+  res.json({ status: "User API is working." });
+});
 
-
+// ✅ Register
 app.post("/api/user/register", (req, res) => {
   userService
     .registerUser(req.body)
@@ -176,6 +317,7 @@ app.post("/api/user/register", (req, res) => {
     .catch((err) => res.status(422).json({ message: err }));
 });
 
+// ✅ Login + JWT
 app.post("/api/user/login", (req, res) => {
   userService
     .checkUser(req.body)
@@ -184,14 +326,13 @@ app.post("/api/user/login", (req, res) => {
         _id: user._id,
         userName: user.userName,
       };
-
       const token = jwt.sign(payload, process.env.JWT_SECRET);
-      res.json({ message: "login successful", token: token });
+      res.json({ message: "login successful", token });
     })
     .catch((err) => res.status(422).json({ message: err }));
 });
 
-// 🔐 Secure Routes
+// 🔐 GET favourites (protected)
 app.get(
   "/api/user/favourites",
   passport.authenticate("jwt", { session: false }),
@@ -203,6 +344,7 @@ app.get(
   }
 );
 
+// 🔐 PUT favourite
 app.put(
   "/api/user/favourites/:id",
   passport.authenticate("jwt", { session: false }),
@@ -214,6 +356,7 @@ app.put(
   }
 );
 
+// 🔐 DELETE favourite
 app.delete(
   "/api/user/favourites/:id",
   passport.authenticate("jwt", { session: false }),
@@ -225,6 +368,7 @@ app.delete(
   }
 );
 
+// 🔐 GET history
 app.get(
   "/api/user/history",
   passport.authenticate("jwt", { session: false }),
@@ -236,6 +380,7 @@ app.get(
   }
 );
 
+// 🔐 PUT history
 app.put(
   "/api/user/history/:id",
   passport.authenticate("jwt", { session: false }),
@@ -247,6 +392,7 @@ app.put(
   }
 );
 
+// 🔐 DELETE history
 app.delete(
   "/api/user/history/:id",
   passport.authenticate("jwt", { session: false }),
@@ -258,11 +404,14 @@ app.delete(
   }
 );
 
+// MongoDB connect + start server
 userService
   .connect()
   .then(() => {
-    app.listen(HTTP_PORT, () =>
-      console.log(`API listening on: http://localhost:${HTTP_PORT}`)
-    );
+    app.listen(HTTP_PORT, () => {
+      console.log(`✅ User API running at http://localhost:${HTTP_PORT}`);
+    });
   })
-  .catch((err) => console.log(err));
+  .catch((err) => {
+    console.error("❌ Failed to connect to DB:", err);
+  });
