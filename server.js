@@ -33,9 +33,9 @@ passport.use(
 );
 
 
-app.get("/", (req, res) => {
-  res.json({ status: "User API is working." });
-});
+// app.get("/", (req, res) => {
+//   res.json({ status: "User API is working." });
+// });
 
 // Register
 app.post("/api/user/register", (req, res) => {
@@ -141,5 +141,5 @@ userService
     });
   })
   .catch((err) => {
-    console.error("❌ Failed to connect to DB:", err);
+    console.error("Failed to connect to DB:", err);
   });
